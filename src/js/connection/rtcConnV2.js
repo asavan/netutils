@@ -101,9 +101,11 @@ export function createDataChannelV2(logger, initiator) {
             logger.error("NOT INITIATOR CREATE OFFER");
         }
         if (reconnectCount === 0) {
-            dataChannel = peerConnection.createDataChannel("gamechannel" + otherId);
+            dataChannel = peerConnection.createDataChannel("gamechannel" + otherId,
+                { protocol: "json" });
         } else {
-            dataChannel = peerConnection.createDataChannel("chanReconnect" + reconnectCount + otherId);
+            dataChannel = peerConnection.createDataChannel("chanReconnect" + reconnectCount + otherId,
+                { protocol: "json" });
         }
         logger.log("datachanid " + dataChannel.id, dataChannel.label);
         setupDataChannel(dataChannel);
@@ -167,7 +169,7 @@ export function createDataChannelV2(logger, initiator) {
             const maxMessageSize = sctp.maxMessageSize;
             const candsStr = JSON.stringify(sctp.transport.iceTransport.getSelectedCandidatePair());
             logger.log("datachanid " + dataChannel.id + " " + candsStr);
-            logger.log("chan " + dataChannel.protocol + " " + dataChannel.reliable + " " + maxMessageSize);
+            logger.log("chan " + dataChannel.protocol + " " + maxMessageSize);
             logger.log("chan2 " + dataChannel.ordered + " " + dataChannel.binaryType + " ");
 
             connectionPromise.resolve(dataChannel.label);
