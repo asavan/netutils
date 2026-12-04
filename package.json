@@ -24,11 +24,11 @@
   },
   "homepage": "https://github.com/asavan/netutils",
   "devDependencies": {
-    "devdeps": "github:asavan/dev-deps#v0.3.3"
+    "devdeps": "github:asavan/dev-deps#v0.3.6"
   },
   "dependencies": {
     "@akamfoad/qrcode": "^0.3.2",
-    "@supabase/supabase-js": "^2.119.2",
+    "@supabase/supabase-js": "^2.120.0",
     "jsoncrush": "^1.1.8",
     "lz-string": "^1.5.0"
   }
